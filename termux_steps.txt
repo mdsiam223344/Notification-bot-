@@ -1,0 +1,48 @@
+TERMUX STEP 1–10
+
+1. Install Termux from a trusted/current source, then update:
+pkg update -y && pkg upgrade -y
+
+2. Install Python and unzip:
+pkg install python unzip -y
+
+3. Copy the ZIP into Termux Downloads if needed, then:
+cd ~/downloads
+unzip ott_notification_bot.zip
+cd ott_notification_bot
+
+4. Create a virtual environment:
+python -m venv .venv
+
+5. Activate it:
+source .venv/bin/activate
+
+6. Install dependencies:
+pip install --upgrade pip
+pip install -r requirements.txt
+
+7. Create .env:
+cp .env.example .env
+nano .env
+
+Set:
+BOT_TOKEN=your BotFather token
+CHANNEL_ID=@your_channel
+TIMEZONE=Asia/Dhaka
+DATABASE_PATH=ott_bot.db
+ADMIN_IDS=123456789
+
+8. Give the bot permission to post in your Telegram channel. Add your numeric Telegram user ID to ADMIN_IDS.
+
+9. Start:
+python bot.py
+
+10. Keep it running in Termux:
+pkg install tmux -y
+tmux new -s ottbot
+source .venv/bin/activate
+python bot.py
+
+Detach with Ctrl+B, then D.
+Reattach later:
+tmux attach -t ottbot
